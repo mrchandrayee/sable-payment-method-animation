@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080e19"><title>Sable Checkout — Payment Method Animation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="browser-bar"><div class="traffic"><i></i><i></i><i></i></div><div class="browser-title">Payment Method <span>—</span> <b class="html">HTML</b> · <b class="css">CSS</b> · <b class="js">JS</b></div><div class="address">localhost / checkout</div></header>
+<main class="stage">
+  <div class="component-label">COMPONENT · 90</div>
+  <h1>Payment Method<br><span>Animation</span></h1>
+  <section class="checkout" id="checkout">
+    <header class="checkout-head">
+      <div class="sable-brand"><span class="brand-icon">◉</span><b>SABLE</b><span>CHECKOUT</span></div>
+      <div class="steps"><span class="done"><i>✓</i>Your bag</span><em>—</em><span class="done"><i>✓</i>Delivery</span><em>—</em><span class="current"><i>3</i>Payment</span></div>
+    </header>
+    <div class="checkout-body">
+      <section class="order-side">
+        <div class="card-slot" id="cardSlot">
+          <div class="card-glow" id="cardGlow"></div>
+          <div class="card-tilt" id="cardTilt">
+            <div class="card-inner" id="paymentCard">
+              <article class="card-face card-front">
+                <div class="card-top"><span class="chip"><i></i></span><span class="contactless">)))</span><span class="sable-reserve">SABLE<small>RESERVE</small></span></div>
+                <div class="card-number" id="previewNumber">•••• •••• •••• ••••</div>
+                <div class="card-bottom"><div><small>CARDHOLDER</small><b id="previewName">A. HASIB</b></div><div><small>EXPIRES</small><b id="previewExpiry">••/••</b></div></div>
+              </article>
+              <article class="card-face card-back">
+                <div class="magnetic"></div><div class="signature"><span>AUTHORIZED SIGNATURE</span><b id="previewCvc">•••</b></div><small class="back-note">SABLE RESERVE · CUSTOMER COPY</small>
+              </article>
+            </div>
+          </div>
+        </div>
+        <div class="order-box"><div class="order-title">YOUR ORDER</div><div class="order-row"><span><b>Reserve membership</b><small>Annual · renews Aug 2027</small></span><strong>$1,180.00</strong></div><div class="order-row"><span><b>Priority delivery</b></span><strong class="included">Included</strong></div><div class="order-row"><span><b>Estimated tax</b></span><strong>$68.00</strong></div><div class="order-total"><span>Total due today</span><b>$1,248<small>.00</small></b></div></div>
+      </section>
+      <section class="form-side" id="formSide">
+        <div class="form-heading"><h2>Payment details</h2><p>Enter your card to complete the transaction.</p></div>
+        <form id="paymentForm" novalidate>
+          <label class="field-label">CARDHOLDER NAME
+            <div class="input-wrap"><span>♙</span><input id="holder" autocomplete="cc-name" value="A. HASIB" maxlength="32"></div>
+          </label>
+          <label class="field-label">CARD NUMBER
+            <div class="input-wrap"><span>▤</span><input id="number" autocomplete="cc-number" inputmode="numeric" placeholder="4242  4242  4242  4242" maxlength="23"></div>
+          </label>
+          <div class="split-fields">
+            <label class="field-label">EXPIRY DATE
+              <div class="input-wrap"><span>▦</span><input id="expiry" autocomplete="cc-exp" inputmode="numeric" placeholder="MM / YY" maxlength="7"></div>
+            </label>
+            <label class="field-label">CVC <small>· back of card</small>
+              <div class="input-wrap"><span>▣</span><input id="cvc" autocomplete="cc-csc" inputmode="numeric" placeholder="•••" maxlength="4"></div>
+            </label>
+          </div>
+          <label class="save-card"><input type="checkbox" checked><span><b>Save this card for next time</b><small>Stored by Sable, never by the merchant</small></span></label>
+          <button class="pay-button" id="payButton" type="submit"><span class="lock">♙</span><span id="payLabel">Pay $1,248.00</span><span class="arrow">→</span></button>
+          <div class="security"><span>⬡ PCI-DSS Level 1</span><span>♙ 256-bit TLS</span></div><div class="security-note">Sable never stores your CVC</div>
+          <div class="form-error" id="formError" aria-live="polite"></div>
+        </form>
+      </section>
+    </div>
+  </section>
+  <div class="hint">Type a card. Reach for the CVC.</div>
+  <div class="demo-cards"><button data-card="4242424242424242">4242 4242 4242 4242 approves</button><button data-card="4000000000000002">4000 0000 0000 0002 declines</button></div>
+  <section class="result hidden" id="result">
+    <div class="result-card" id="resultCard"><span class="result-chip">▦</span><span class="result-brand">SABLE<small>RESERVE</small></span><b id="resultNumber">•••• 4242</b><small id="resultHolder">A. HASIB</small></div>
+    <div class="result-icon" id="resultIcon">✓</div><h2 id="resultTitle">Payment successful</h2><p id="resultText">Your membership is confirmed.</p><b class="result-amount" id="resultAmount">$1,248.00</b><button id="resetButton">Back to checkout</button>
+  </section>
+</main>
+<footer class="code-panels">
+  <section class="code-panel"><header><i class="pink"></i>index.html</header><pre><code><span class="comment">&lt;!-- the card IS the form --&gt;</span>
+&lt;div class="card-slot"&gt;
+  &lt;div class="card"&gt;
+    &lt;span class="glow glow--ok"&gt;
+    &lt;div class="card__tilt"&gt;
+      &lt;div class="card__inner"&gt;
+        &lt;div class="card__face
+             card__face--front"&gt;
+        &lt;div class="card__face
+             card__face--back"&gt;
+&lt;input autocomplete="cc-number"
+       inputmode="numeric"&gt;</code></pre></section>
+  <section class="code-panel"><header><i class="blue-dot"></i>style.css</header><pre><code><span class="comment">/* a halo is a SPREAD SHADOW,
+   never a radial fill: a
+   gradient behind an opaque
+   card hides its own light
+   under the card */</span>
+.glow--ok {
+  box-shadow:
+    0 0 26px 4px #1fb573,
+    0 0 62px 18px #1fb573;
+}
+<span class="comment">/* engraved, not printed */</span>
+.pan { text-shadow:
+  0 1px 0 rgba(255,255,255,.95); }</code></pre></section>
+  <section class="code-panel"><header><i class="yellow"></i>app.js</header><pre><code><span class="comment">// Measured off the slot, which
+// is NEVER transformed: a
+// rotated card's rect is its
+// bounding BOX, not its size.</span>
+const from = slot
+  .getBoundingClientRect();
+
+const grow = clamp(
+  (target.width * .44)
+  / from.width, 1, 1.34);
+
+// the CVC is on the back, so
+// the back is what you get
+cvc.onfocus = () => flip(true);</code></pre></section>
+</footer>
+<script src="app.js"></script>
+</body></html>

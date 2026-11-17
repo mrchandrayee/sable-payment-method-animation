@@ -1,0 +1,23 @@
+const $=s=>document.querySelector(s),clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+const slot=$("#cardSlot"),tilt=$("#cardTilt"),card=$("#paymentCard"),glow=$("#cardGlow");
+const holder=$("#holder"),number=$("#number"),expiry=$("#expiry"),cvc=$("#cvc");
+let isFlipped=false,processing=false;
+function flip(back){isFlipped=back;card.classList.toggle("flipped",back)}
+function digits(v){return v.replace(/\D/g,"")}
+function grouped(v){return digits(v).slice(0,16).replace(/(\d{4})(?=\d)/g,"$1 ")}
+function preview(){let n=digits(number.value);$("#previewNumber").textContent=n?grouped(n).padEnd(19,"•").replace(/•{4}/g,"••••"):"•••• •••• •••• ••••";$("#previewName").textContent=(holder.value.trim()||"CARDHOLDER").toUpperCase().slice(0,21);$("#previewExpiry").textContent=expiry.value||"••/••";$("#previewCvc").textContent=cvc.value?cvc.value.replace(/./g,"•"):"•••"}
+holder.addEventListener("input",preview);
+number.addEventListener("input",()=>{let pos=number.selectionStart,old=number.value;number.value=grouped(old);preview();number.setSelectionRange(number.value.length,number.value.length)});
+expiry.addEventListener("input",()=>{let v=digits(expiry.value).slice(0,4);expiry.value=v.length>2?v.slice(0,2)+" / "+v.slice(2):v;preview()});
+cvc.addEventListener("input",()=>{cvc.value=digits(cvc.value).slice(0,4);preview()});
+cvc.addEventListener("focus",()=>flip(true));cvc.addEventListener("blur",()=>flip(false));
+[holder,number,expiry].forEach(el=>el.addEventListener("focus",()=>flip(false)));
+function showError(message){$("#formError").textContent=message}
+function validate(){let n=digits(number.value),e=digits(expiry.value),c=digits(cvc.value);if(holder.value.trim().length<2)return"Enter the cardholder name.";if(n.length!==16)return"Enter a valid 16-digit card number.";if(e.length!==4)return"Enter the expiry date in MM / YY format.";let month=+e.slice(0,2),year=2000+(+e.slice(2));if(month<1||month>12)return"Enter a valid expiry month.";let now=new Date();if(year<now.getFullYear()||(year===now.getFullYear()&&month<now.getMonth()+1))return"This card has expired.";if(c.length<3)return"Enter the 3- or 4-digit CVC on the back of your card.";return""}
+function animateCard(){const from=slot.getBoundingClientRect(),target={width:from.width*.94};const grow=clamp(target.width/from.width,1,1.34);tilt.style.transform=`scale(${grow}) rotateX(0deg)`;return from}
+$("#paymentForm").addEventListener("submit",e=>{e.preventDefault();if(processing)return;flip(false);let err=validate();if(err){showError(err);return}showError("");processing=true;const btn=$("#payButton");btn.disabled=true;$("#payLabel").textContent="Securing payment…";btn.querySelector(".arrow").textContent="";animateCard();glow.classList.add("glow-ok");setTimeout(()=>{let n=digits(number.value),declined=n==="4000000000000002";tilt.style.transform="";glow.classList.remove("glow-ok");processing=false;btn.disabled=false;showResult(!declined)},1350)});
+function showResult(ok){$("#checkout").classList.add("hidden");$(".hint").classList.add("hidden");$(".demo-cards").classList.add("hidden");let r=$("#result");r.classList.remove("hidden","failed");if(!ok)r.classList.add("failed");$("#resultIcon").textContent=ok?"✓":"×";$("#resultTitle").textContent=ok?"Payment successful":"Payment declined";$("#resultText").textContent=ok?"Your Reserve membership is confirmed. A receipt is on its way.":"The connection or card authorization was declined. No payment was taken.";$("#resultAmount").textContent=ok?"$1,248.00":"Not charged";$("#resultNumber").textContent="•••• "+digits(number.value).slice(-4);$("#resultHolder").textContent=holder.value.toUpperCase();r.scrollIntoView({behavior:"smooth",block:"center"})}
+$("#resetButton").onclick=()=>{$("#result").classList.add("hidden");$("#checkout").classList.remove("hidden");$(".hint").classList.remove("hidden");$(".demo-cards").classList.remove("hidden");$("#payLabel").textContent="Pay $1,248.00";$("#payButton").querySelector(".arrow").textContent="→";number.value="";expiry.value="";cvc.value="";showError("");preview();tilt.style.transform="";glow.className="card-glow";flip(false);$("#checkout").scrollIntoView({behavior:"smooth",block:"center"})};
+$$("[data-card]").forEach(b=>b.addEventListener("click",()=>{number.value=grouped(b.dataset.card);if(b.dataset.card==="4242424242424242"){expiry.value="12 / 28";cvc.value="123"}else{expiry.value="12 / 28";cvc.value="123"}holder.value="A. HASIB";preview();showError("");toastDemo(b.dataset.card==="4242424242424242"?"Success demo card loaded":"Decline demo card loaded")}));
+function toastDemo(msg){let el=$("#formError");el.style.color="#398c70";el.textContent=msg;setTimeout(()=>el.style.color="",1400)}
+preview();
